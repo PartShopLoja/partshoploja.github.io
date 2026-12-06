@@ -104,22 +104,39 @@
   <header class="sticky top-0 z-40 glass-nav border-b border-brand-border">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3 sm:gap-4">
       
-      <div class="flex items-center gap-2.5 sm:gap-3">
+      <a 
+        href="#" 
+        onclick="goHome(event)" 
+        aria-label="Voltar para o início da PartShop" 
+        class="flex items-center gap-2.5 sm:gap-3 group cursor-pointer focus:outline-none"
+      >
         <img 
-		  src="images/partshop_logo.png" 
-		  alt="PartShop Logo" 
-		  class="w-9 h-9 sm:w-11 sm:h-11 object-contain"
-		>
+          src="images/partshop_logo.png" 
+          alt="PartShop Logo" 
+          class="w-9 h-9 sm:w-11 sm:h-11 object-contain transition-transform duration-200 group-hover:scale-105"
+        >
         <div>
           <div class="flex items-center gap-1.5 sm:gap-2">
-            <h1 class="font-display font-extrabold text-lg sm:text-2xl tracking-tight text-white">PartShop</h1>
+            <h1 class="font-display font-extrabold text-lg sm:text-2xl tracking-tight text-white group-hover:text-purple-300 transition-colors">PartShop</h1>
             <span class="px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] uppercase font-bold tracking-wider bg-purple-500/10 text-purple-400 border border-purple-500/30">Oficial</span>
           </div>
           <p class="text-[11px] text-gray-400 hidden sm:block">@partshop_ms_oficial • Curadoria de Melhores Ofertas</p>
         </div>
-      </div>
+      </a>
 
       <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Botão Compartilhar Página -->
+        <button 
+          type="button" 
+          onclick="sharePage()" 
+          aria-label="Compartilhar página PartShop" 
+          title="Compartilhar página" 
+          class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-brand-card hover:bg-brand-hover border border-brand-border text-gray-200 hover:text-white text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer"
+        >
+          <i data-lucide="share-2" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-purple-400"></i>
+          <span class="hidden sm:inline">Compartilhar</span>
+        </button>
+
         <!-- Botão Cupons VIP com Link Direto Shopee -->
         <a 
           href="https://s.shopee.com.br/8fTlAeTyOD" 
