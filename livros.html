@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PartShop Livros | E-books Selecionados Amazon Kindle</title>
+  <meta name="title" content="PartShop Livros | E-books Selecionados Amazon Kindle" />
+  <meta name="description" content="Curadoria completa com 45 e-books publicados na Amazon Kindle sobre saúde, relacionamentos, psicologia, finanças, fé e desenvolvimento pessoal." />
+  <link rel="icon" type="image/png" href="images/partshop_logo.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#0d0e12',
+              card: '#161822',
+              hover: '#1e2130',
+              border: '#292d3e',
+              accent: '#7c3aed',
+              accentGlow: '#a855f7',
+              gold: '#f59e0b',
+              emerald: '#10b981',
+              shopee: '#ee4d2d',
+              amazon: '#f59e0b'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="lib/style.css" />
+  <link rel="stylesheet" href="lib/particles.css" />
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-purple-600 selection:text-white">
+
+  <!-- TOPO / BANNER DE ALERTAS -->
+  <aside aria-label="Avisos" class="bg-gradient-to-r from-purple-950 via-brand-dark to-amber-950/70 border-b border-brand-border/60 text-xs py-2 px-3 sm:px-4 text-center font-medium text-gray-300 flex items-center justify-center gap-1.5 sm:gap-2">
+    <span class="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 animate-pulse">
+      AMAZON KDP
+    </span>
+    <span class="text-[11px] sm:text-xs">📚 Catálogo oficial de e-books! <span class="hidden sm:inline">Leia no Kindle, celular, tablet ou computador.</span></span>
+  </aside>
+
+  <!-- CABEÇALHO PRINCIPAL -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-brand-border">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3 sm:gap-4">
+
+      <a 
+        href="livros.html" 
+        onclick="goBooksHome(event)" 
+        aria-label="Voltar para o início da Livraria PartShop" 
+        class="flex items-center gap-2.5 sm:gap-3 group cursor-pointer focus:outline-none"
+      >
+        <img 
+          src="images/partshop_logo.png" 
+          alt="PartShop Logo" 
+          class="w-9 h-9 sm:w-11 sm:h-11 object-contain transition-transform duration-200 group-hover:scale-105"
+        >
+        <div>
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <h1 class="font-display font-extrabold text-lg sm:text-2xl tracking-tight text-white group-hover:text-purple-300 transition-colors">PartShop</h1>
+            <span class="px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] uppercase font-bold tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30">Livros</span>
+          </div>
+          <p class="text-[11px] text-gray-400 hidden sm:block">@partshop_ms_oficial • Livraria Digital Amazon Kindle</p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Botão Voltar para Loja Shopee -->
+        <a 
+          href="index.html" 
+          aria-label="Ir para Ofertas Shopee" 
+          class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-brand-card hover:bg-brand-hover border border-brand-border text-gray-200 hover:text-white text-xs sm:text-sm font-semibold transition-all duration-200"
+        >
+          <i data-lucide="shopping-bag" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-purple-400"></i>
+          <span class="hidden sm:inline">Ofertas Shopee</span>
+          <span class="sm:hidden">Shopee</span>
+        </a>
+
+        <!-- Botão Compartilhar Página -->
+        <button 
+          type="button" 
+          onclick="shareBooksPage()" 
+          aria-label="Compartilhar página PartShop Livros" 
+          title="Compartilhar página" 
+          class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-brand-card hover:bg-brand-hover border border-brand-border text-gray-200 hover:text-white text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer"
+        >
+          <i data-lucide="share-2" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-purple-400"></i>
+          <span class="hidden sm:inline">Compartilhar</span>
+        </button>
+
+        <!-- Botão Destaque Amazon -->
+        <a 
+          href="#booksGrid" 
+          onclick="setBookCategory('Todos')" 
+          class="inline-flex items-center gap-1.5 sm:gap-2 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 text-xs sm:text-sm font-bold px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl shadow-lg shadow-amber-950/40 transition-all duration-200"
+        >
+          <i data-lucide="book-open" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+          <span class="hidden sm:inline">Explorar 45 Livros</span>
+          <span class="sm:hidden">45 Livros</span>
+        </a>
+
+        <!-- Botão Menu Hambúrguer (Mobile) -->
+        <button 
+          id="btnMobileMenu" 
+          type="button" 
+          onclick="toggleMobileMenu()" 
+          aria-label="Abrir menu de navegação" 
+          class="sm:hidden p-2 rounded-xl bg-brand-card hover:bg-brand-hover border border-brand-border text-gray-300 hover:text-white transition cursor-pointer"
+        >
+          <i data-lucide="menu" id="menuHamburgerIcon" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- PAINEL DESDOBRÁVEL DO MENU HAMBÚRGUER (MOBILE) -->
+    <div id="mobileMenuPanel" class="hidden sm:hidden border-t border-brand-border/60 bg-brand-card/95 backdrop-blur-xl px-4 py-3.5 space-y-2.5 transition-all">
+      <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+        <a 
+          href="index.html" 
+          onclick="toggleMobileMenu()" 
+          class="flex items-center gap-2 p-2.5 rounded-xl bg-brand-dark/80 hover:bg-purple-900/30 border border-brand-border text-gray-200"
+        >
+          <i data-lucide="shopping-bag" class="w-4 h-4 text-purple-400"></i>
+          <span>Ofertas Shopee</span>
+        </a>
+
+        <button 
+          type="button"
+          onclick="setBookCategory('Saúde & Bem-Estar'); toggleMobileMenu()" 
+          class="flex items-center gap-2 p-2.5 rounded-xl bg-brand-dark/80 hover:bg-emerald-900/30 border border-brand-border text-gray-200 text-left cursor-pointer"
+        >
+          <i data-lucide="heart-pulse" class="w-4 h-4 text-emerald-400"></i>
+          <span>Saúde</span>
+        </button>
+
+        <button 
+          type="button"
+          onclick="setBookCategory('Mente & Psicologia'); toggleMobileMenu()" 
+          class="flex items-center gap-2 p-2.5 rounded-xl bg-brand-dark/80 hover:bg-amber-900/30 border border-brand-border text-gray-200 text-left cursor-pointer"
+        >
+          <i data-lucide="brain" class="w-4 h-4 text-amber-400"></i>
+          <span>Psicologia</span>
+        </button>
+
+        <button 
+          type="button"
+          onclick="setBookCategory('Relacionamentos'); toggleMobileMenu()" 
+          class="flex items-center gap-2 p-2.5 rounded-xl bg-brand-dark/80 hover:bg-orange-900/30 border border-brand-border text-gray-200 text-left cursor-pointer"
+        >
+          <i data-lucide="sparkles" class="w-4 h-4 text-orange-400"></i>
+          <span>Relacionamentos</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION (IDÊNTICO AO INDEX.HTML) -->
+  <section class="relative overflow-hidden pt-4 sm:pt-8 pb-3 sm:pb-6 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+    <div class="rounded-2xl sm:rounded-3xl p-4 sm:p-10 relative overflow-hidden bg-gradient-to-b from-brand-card to-brand-dark border border-brand-border">
+      <!-- Orbes Fluidos em Movimento -->
+      <div class="ambient-glow ambient-glow-purple"></div>
+      <div class="ambient-glow ambient-glow-orange"></div>
+
+      <!-- Canvas das Micropartículas Voadoras -->
+      <canvas id="heroParticles" class="hero-particle-canvas"></canvas>
+
+      <div class="max-w-2xl relative z-10">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-brand-border/60 text-amber-300 border border-amber-500/30 mb-2.5 sm:mb-4">
+          <i data-lucide="book-open" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400"></i>
+          Biblioteca Oficial Amazon Kindle (45 Títulos)
+        </div>
+        <h2 class="font-display text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight mb-2 sm:mb-3">
+          E-books Selecionados para Mente, Saúde &amp; Evolução
+        </h2>
+        <p class="text-xs sm:text-base text-gray-400 leading-relaxed mb-4 sm:mb-6">
+          Explore os 45 títulos por categoria, busque por assunto ou autor e acesse diretamente a página oficial do livro na Amazon.
+        </p>
+
+        <!-- Botões de Ação Rápida por Tema -->
+        <div class="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-3 mb-3.5 sm:mb-6">
+          <button 
+            type="button"
+            onclick="setBookCategory('Todos')" 
+            class="px-2 sm:px-6 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 transition shadow-lg shadow-amber-500/20 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-center cursor-pointer"
+          >
+            <i data-lucide="library" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+            <span>Todos os Livros</span>
+          </button>
+
+          <button 
+            type="button"
+            onclick="setBookCategory('Saúde & Bem-Estar')" 
+            class="px-2 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:bg-white/10 transition flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-center cursor-pointer"
+          >
+            <i data-lucide="heart-pulse" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400"></i>
+            <span>Saúde</span>
+          </button>
+
+          <button 
+            type="button"
+            onclick="setBookCategory('Mente & Psicologia')" 
+            class="px-2 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:bg-white/10 transition flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-center cursor-pointer"
+          >
+            <i data-lucide="brain" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400"></i>
+            <span>Psicologia</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 text-[11px] sm:text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/20 px-3 py-2 rounded-xl">
+          <i data-lucide="info" class="w-3.5 h-3.5 flex-shrink-0 text-amber-400"></i>
+          <span><strong>Dica:</strong> Toque em <strong>Ver na Amazon</strong> para abrir o e-book no Kindle ou no navegador com entrega imediata.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTROLES: BUSCA, FILTROS E ORDENAÇÃO -->
+  <section class="max-w-7xl mx-auto w-full px-3 sm:px-6 lg:px-8 py-2 sm:py-4">
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-4 bg-brand-card p-3 sm:p-4 rounded-2xl border border-brand-border">
+
+      <div class="relative flex-1">
+        <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+        <input 
+          type="text" 
+          id="bookSearchInput" 
+          aria-label="Buscar livros por título, assunto ou autor" 
+          placeholder="Buscar livros por título, assunto ou autor..." 
+          class="w-full bg-brand-dark border border-brand-border rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 transition"
+          oninput="handleBookSearch()"
+        >
+      </div>
+
+      <!-- Filtro de Ordenação Estilizado -->
+      <div class="flex items-center justify-between sm:justify-end gap-2 pt-1 sm:pt-0 border-t sm:border-t-0 border-brand-border/40">
+        <span class="text-xs text-gray-400 font-medium whitespace-nowrap">Ordenar por:</span>
+        <div class="relative inline-block flex-1 sm:flex-initial">
+          <select 
+            id="bookSortSelect" 
+            aria-label="Ordenar livros" 
+            class="w-full sm:w-auto appearance-none bg-brand-dark text-gray-200 border border-brand-border rounded-xl pl-3.5 pr-9 py-2 text-xs font-medium focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition cursor-pointer hover:border-gray-600 shadow-sm"
+            onchange="handleBookSort()"
+          >
+            <option value="featured" class="bg-[#161822] text-gray-200 py-1.5" selected>Destaques PartShop</option>
+            <option value="price-asc" class="bg-[#161822] text-gray-200 py-1.5">Menor Preço</option>
+            <option value="price-desc" class="bg-[#161822] text-gray-200 py-1.5">Maior Preço</option>
+            <option value="title-asc" class="bg-[#161822] text-gray-200 py-1.5">Título (A–Z)</option>
+          </select>
+          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2.5 text-gray-400">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav aria-label="Categorias de livros" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto custom-scrollbar py-2.5 sm:py-3 mt-1 sm:mt-2 -mx-3 px-3 sm:mx-0 sm:px-0" id="bookCategoryChips">
+    </nav>
+  </section>
+
+  <!-- GRADE DE LIVROS -->
+  <main class="max-w-7xl mx-auto w-full px-3 sm:px-6 lg:px-8 py-4 sm:py-6 flex-1">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4 sm:mb-6">
+      <div class="flex items-center gap-2">
+        <h3 class="font-bold text-base sm:text-lg text-white" id="booksCountTitle">Carregando biblioteca...</h3>
+        <span id="activeBookFilterBadge" class="hidden text-xs bg-amber-900/40 text-amber-300 border border-amber-500/30 px-2.5 py-0.5 rounded-full"></span>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Alternador de Visualização: 2 Colunas, 1 Coluna, Lista -->
+        <div class="inline-flex items-center bg-brand-card border border-brand-border p-1 rounded-xl shadow-inner gap-0.5" role="group" aria-label="Modo de visualização dos livros">
+          <button 
+            type="button" 
+            onclick="setBookViewMode('grid-2')" 
+            id="bookViewBtn-grid-2" 
+            title="2 Colunas (Padrão)" 
+            aria-label="Exibir em 2 colunas" 
+            class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 bg-purple-600 text-white shadow-md shadow-purple-950/40"
+          >
+            <i data-lucide="grid-2x2" class="w-4 h-4"></i>
+            <span class="hidden md:inline text-[11px]">2 Colunas</span>
+          </button>
+
+          <button 
+            type="button" 
+            onclick="setBookViewMode('grid-1')" 
+            id="bookViewBtn-grid-1" 
+            title="1 Coluna (Feed)" 
+            aria-label="Exibir em 1 coluna" 
+            class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 text-gray-400 hover:text-white"
+          >
+            <i data-lucide="square" class="w-4 h-4"></i>
+            <span class="hidden md:inline text-[11px]">1 Coluna</span>
+          </button>
+
+          <button 
+            type="button" 
+            onclick="setBookViewMode('list')" 
+            id="bookViewBtn-list" 
+            title="Lista Compacta" 
+            aria-label="Exibir em lista" 
+            class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 text-gray-400 hover:text-white"
+          >
+            <i data-lucide="list" class="w-4 h-4"></i>
+            <span class="hidden md:inline text-[11px]">Lista</span>
+          </button>
+        </div>
+
+        <span class="text-[11px] sm:text-xs text-gray-500 hidden sm:flex items-center gap-1">
+          <i data-lucide="refresh-cw" class="w-3 h-3 text-emerald-400"></i> Atualizado
+        </span>
+      </div>
+    </div>
+
+    <div id="booksGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+    </div>
+
+    <!-- Botão Carregar Mais (Paginação sob Demanda) -->
+    <div id="booksLoadMoreContainer" class="mt-10 text-center hidden">
+      <button 
+        id="btnBooksLoadMore" 
+        onclick="loadMoreBooks()" 
+        class="inline-flex items-center gap-2 px-8 py-3.5 bg-brand-card hover:bg-brand-hover border border-brand-border hover:border-amber-500/50 text-white rounded-2xl text-sm font-bold shadow-xl transition-all duration-200 active:scale-95 cursor-pointer"
+      >
+        <i data-lucide="arrow-down" class="w-4 h-4 text-amber-400"></i>
+        <span>Carregar Mais Livros</span>
+      </button>
+      <p id="booksPageCounterText" class="text-xs text-gray-500 mt-2"></p>
+    </div>
+
+    <!-- Nenhum Livro Encontrado -->
+    <div id="booksEmptyState" class="hidden text-center py-20 bg-brand-card/40 rounded-3xl border border-brand-border/60">
+      <i data-lucide="book-x" class="w-12 h-12 mx-auto text-gray-600 mb-3"></i>
+      <h4 class="text-lg font-bold text-gray-300">Nenhum livro encontrado</h4>
+      <p class="text-sm text-gray-500 mt-1">Verifique o termo buscado ou limpe os filtros de categoria.</p>
+      <button onclick="resetBookFilters()" class="mt-4 px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white rounded-xl text-xs font-semibold transition cursor-pointer">
+        Ver Todos os Livros
+      </button>
+    </div>
+  </main>
+
+  <!-- RODAPÉ (IDÊNTICO AO INDEX.HTML) -->
+  <footer class="border-t border-brand-border bg-brand-dark py-10 px-4 sm:px-6 lg:px-8 text-xs text-gray-500">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <img 
+          src="images/partshop_logo.png" 
+          alt="PartShop Logo" 
+          class="w-11 h-11 object-contain"
+        >
+        <div>
+          <p class="font-bold text-gray-300">PartShop Oficial (@partshop_ms_oficial)</p>
+          <p class="text-[11px] text-gray-500">Livraria Digital &amp; Curadoria Oficial.</p>
+        </div>
+      </div>
+      <div class="text-center md:text-right max-w-xl leading-relaxed text-[11px]">
+        <p><strong>Amazon Kindle:</strong> Todos os títulos são disponibilizados oficialmente na Amazon, com entrega digital imediata para Kindle, celular ou computador.</p>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-brand-border/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-gray-500">
+      <p>© 2026 PartShop • Livraria Digital &amp; Achados Selecionados</p>
+      <a href="index.html" class="text-purple-400 hover:text-purple-300 font-semibold">Voltar para Ofertas Shopee</a>
+    </div>
+  </footer>
+
+  <!-- BOTÃO VOLTAR AO TOPO (BACK TO TOP) -->
+  <button 
+    id="btnBackToTop" 
+    onclick="scrollBooksToTop()" 
+    aria-label="Voltar ao topo da página" 
+    title="Voltar ao topo" 
+    class="fixed bottom-6 left-6 z-40 bg-brand-card/90 hover:bg-purple-600 text-gray-300 hover:text-white p-3.5 rounded-2xl border border-brand-border hover:border-purple-500 shadow-2xl backdrop-blur-md transition-all duration-300 opacity-0 pointer-events-none translate-y-4 hover:scale-105 active:scale-95 group cursor-pointer"
+  >
+    <i data-lucide="arrow-up" class="w-5 h-5 transition-transform group-hover:-translate-y-0.5"></i>
+  </button>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-brand-card border border-purple-500/40 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-2xl"></div>
+
+  <!-- SCRIPTS -->
+  <script src="lib/livros.js"></script>
+  <script src="lib/particles.js"></script>
+  <script>
+    const BOOKS_PER_PAGE = 12;
+    let booksVisibleCount = BOOKS_PER_PAGE;
+    let currentBookCategory = "Todos";
+    let bookSearchQuery = "";
+    let currentBookSort = "featured";
+    let currentBookViewMode = localStorage.getItem("partshop_view_mode") || "grid-2";
+
+    function escapeBookHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window.__bookToastTimer);
+      window.__bookToastTimer = setTimeout(() => toast.classList.add("hidden"), 2600);
+    }
+
+    function toggleMobileMenu() {
+      const panel = document.getElementById("mobileMenuPanel");
+      if (panel) panel.classList.toggle("hidden");
+    }
+
+    function scrollBooksToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goBooksHome(event) {
+      if (event) event.preventDefault();
+      resetBookFilters();
+      scrollBooksToTop();
+    }
+
+    function renderBookCategories() {
+      const container = document.getElementById("bookCategoryChips");
+      if (!container) return;
+      const cats = ["Todos", ...new Set(DEFAULT_BOOKS.map(b => b.subCategory))];
+      container.innerHTML = cats.map(cat => {
+        const active = cat === currentBookCategory;
+        const cls = active
+          ? "bg-purple-600 text-white font-bold border-purple-500 shadow-md shadow-purple-900/30"
+          : "bg-brand-dark text-gray-400 hover:text-white border-brand-border hover:border-gray-600";
+        const icon = cat === "Todos" ? '<i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>' : '';
+        return `
+          <button 
+            type="button" 
+            onclick="setBookCategory('${escapeBookHtml(cat)}')" 
+            class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs whitespace-nowrap transition-all border ${cls} flex items-center gap-1 sm:gap-1.5 cursor-pointer"
+          >
+            ${icon}
+            ${escapeBookHtml(cat)}
+          </button>
+        `;
+      }).join("");
+      lucide.createIcons();
+    }
+
+    function setBookCategory(cat) {
+      currentBookCategory = cat;
+      booksVisibleCount = BOOKS_PER_PAGE;
+      renderBookCategories();
+      applyBookFilters();
+    }
+
+    function handleBookSearch() {
+      bookSearchQuery = (document.getElementById("bookSearchInput").value || "").toLowerCase().trim();
+      booksVisibleCount = BOOKS_PER_PAGE;
+      applyBookFilters();
+    }
+
+    function handleBookSort() {
+      currentBookSort = document.getElementById("bookSortSelect").value;
+      applyBookFilters();
+    }
+
+    function resetBookFilters() {
+      currentBookCategory = "Todos";
+      bookSearchQuery = "";
+      currentBookSort = "featured";
+      booksVisibleCount = BOOKS_PER_PAGE;
+      const input = document.getElementById("bookSearchInput");
+      if (input) input.value = "";
+      const sort = document.getElementById("bookSortSelect");
+      if (sort) sort.value = "featured";
+      renderBookCategories();
+      applyBookFilters();
+    }
+
+    function setBookViewMode(mode) {
+      currentBookViewMode = mode;
+      localStorage.setItem("partshop_view_mode", mode);
+      updateBookViewModeButtons();
+      applyBookFilters();
+    }
+
+    function updateBookViewModeButtons() {
+      ["grid-2", "grid-1", "list"].forEach(m => {
+        const btn = document.getElementById(`bookViewBtn-${m}`);
+        if (!btn) return;
+        btn.className = m === currentBookViewMode
+          ? "p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 bg-purple-600 text-white shadow-md shadow-purple-950/40"
+          : "p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 text-gray-400 hover:text-white hover:bg-brand-hover";
+      });
+    }
+
+    function loadMoreBooks() {
+      booksVisibleCount += BOOKS_PER_PAGE;
+      applyBookFilters();
+    }
+
+    function copyBookLink(url, title) {
+      const shortTitle = title ? title.substring(0, 24) : "Livro";
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(() => showToast(`Link de "${shortTitle}..." copiado!`));
+      } else {
+        showToast(url);
+      }
+    }
+
+    async function shareBooksPage() {
+      const url = window.location.href;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "PartShop Livros | Amazon Kindle", url });
+          return;
+        } catch {}
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(() => showToast("Link da livraria copiado!"));
+      } else {
+        showToast(url);
+      }
+    }
+
+    function applyBookFilters() {
+      let list = DEFAULT_BOOKS.filter(b => {
+        if (b.ativo === false) return false;
+        const matchCat = currentBookCategory === "Todos" || b.subCategory === currentBookCategory;
+        const matchQuery = !bookSearchQuery ||
+          b.title.toLowerCase().includes(bookSearchQuery) ||
+          b.author.toLowerCase().includes(bookSearchQuery) ||
+          b.description.toLowerCase().includes(bookSearchQuery) ||
+          b.subCategory.toLowerCase().includes(bookSearchQuery);
+        return matchCat && matchQuery;
+      });
+
+      if (currentBookSort === "price-asc") {
+        list.sort((a, b) => a.referencePrice - b.referencePrice);
+      } else if (currentBookSort === "price-desc") {
+        list.sort((a, b) => b.referencePrice - a.referencePrice);
+      } else if (currentBookSort === "title-asc") {
+        list.sort((a, b) => a.title.localeCompare(b.title, "pt-BR"));
+      }
+
+      renderBooks(list);
+    }
+
+    function renderBooks(items) {
+      const grid = document.getElementById("booksGrid");
+      const empty = document.getElementById("booksEmptyState");
+      const title = document.getElementById("booksCountTitle");
+      const badge = document.getElementById("activeBookFilterBadge");
+      const loadMoreBox = document.getElementById("booksLoadMoreContainer");
+      const pageCounterText = document.getElementById("booksPageCounterText");
+
+      if (currentBookViewMode === "grid-1") {
+        grid.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 max-w-xl sm:max-w-none mx-auto";
+      } else if (currentBookViewMode === "list") {
+        grid.className = "grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4";
+      } else {
+        grid.className = "grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5";
+      }
+
+      title.innerText = `${items.length} Livro${items.length === 1 ? "" : "s"} Encontrado${items.length === 1 ? "" : "s"}`;
+
+      if (currentBookCategory !== "Todos") {
+        badge.innerText = currentBookCategory;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+
+      if (items.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        loadMoreBox.classList.add("hidden");
+        lucide.createIcons();
+        return;
+      }
+
+      empty.classList.add("hidden");
+      const visiveis = items.slice(0, booksVisibleCount);
+
+      grid.innerHTML = visiveis.map(b => {
+        const safeTitle = escapeBookHtml(b.title);
+        const safeAuthor = escapeBookHtml(b.author);
+        const safeCat = escapeBookHtml(b.subCategory);
+        const safeDesc = escapeBookHtml(b.description);
+        const safePrice = escapeBookHtml(b.priceText);
+        const safeImg = escapeBookHtml(b.image);
+        const safeUrl = encodeURI(b.affiliateUrl || "#");
+
+        if (currentBookViewMode === "list") {
+          return `
+            <article class="bg-brand-card rounded-xl sm:rounded-2xl border border-brand-border overflow-hidden hover:border-purple-500/50 hover:shadow-xl hover:shadow-purple-950/20 transition-all duration-300 flex flex-row group p-2.5 sm:p-3.5 gap-3 sm:gap-4 items-stretch">
+              <div class="relative w-24 h-32 sm:w-32 sm:h-40 rounded-lg sm:rounded-xl bg-brand-dark overflow-hidden flex-shrink-0 p-1">
+                <img src="${safeImg}" alt="${safeTitle}" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/300x450/1e1828/f59e0b?text=Kindle';">
+                <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded text-[9px] font-black bg-amber-500 text-slate-950 shadow">Kindle</span>
+              </div>
+              <div class="flex-1 flex flex-col justify-between min-w-0">
+                <div>
+                  <div class="flex items-center justify-between text-[10px] sm:text-[11px] text-gray-400 mb-1">
+                    <span class="text-purple-400 font-medium truncate">${safeCat}</span>
+                    <span class="flex items-center gap-0.5 text-amber-400 font-semibold flex-shrink-0"><i data-lucide="star" class="w-3 h-3 fill-amber-400"></i> ${b.rating}</span>
+                  </div>
+                  <h4 class="font-semibold text-white text-xs sm:text-sm line-clamp-2 leading-snug group-hover:text-amber-300 transition-colors">${safeTitle}</h4>
+                  ${safeAuthor ? `<p class="text-[11px] text-gray-400 truncate mt-0.5">por ${safeAuthor}</p>` : ""}
+                  <p class="text-[11px] text-gray-400/90 line-clamp-2 mt-1 hidden sm:block">${safeDesc}</p>
+                </div>
+                <div class="mt-2 pt-2 border-t border-brand-border/60">
+                  <div class="flex items-baseline justify-between gap-1 mb-2">
+                    <div>
+                      <span class="text-[9px] text-gray-400 uppercase tracking-wider font-semibold block">Amazon KDP</span>
+                      <div class="text-base sm:text-lg font-black text-emerald-400 tracking-tight">${safePrice}</div>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-5 gap-1.5">
+                    <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="col-span-4 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold text-[11px] sm:text-xs py-2 px-2 rounded-lg sm:rounded-xl flex items-center justify-center gap-1 shadow-md transition active:scale-95">
+                      <span>Ver na Amazon</span>
+                      <i data-lucide="external-link" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i>
+                    </a>
+                    <button type="button" onclick="copyBookLink('${safeUrl}', '${safeTitle}')" title="Copiar Link" class="col-span-1 bg-brand-dark hover:bg-brand-hover border border-brand-border text-gray-300 hover:text-white rounded-lg sm:rounded-xl flex items-center justify-center transition cursor-pointer p-1.5">
+                      <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        const isSingle = currentBookViewMode === "grid-1";
+        return `
+          <article class="bg-brand-card rounded-xl sm:rounded-2xl border border-brand-border overflow-hidden hover:border-purple-500/50 hover:shadow-xl hover:shadow-purple-950/20 transition-all duration-300 flex flex-col group">
+            <div class="relative w-full aspect-square bg-brand-dark overflow-hidden p-2 sm:p-3">
+              <img src="${safeImg}" alt="${safeTitle}" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/300x450/1e1828/f59e0b?text=Kindle';">
+              <span class="absolute top-2 left-2 sm:top-3 sm:left-3 px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md sm:rounded-lg text-[10px] sm:text-[11px] font-black tracking-wide bg-amber-500 text-slate-950 shadow-lg">Kindle</span>
+              <span class="absolute top-2 right-2 sm:top-3 sm:right-3 px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md sm:rounded-lg text-[9px] sm:text-[10px] font-bold border bg-amber-500/20 text-amber-300 border-amber-500/30 backdrop-blur-md max-w-[95px] sm:max-w-none truncate">${safeCat}</span>
+            </div>
+
+            <div class="${isSingle ? 'p-4 sm:p-5' : 'p-2.5 sm:p-4'} flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-[10px] sm:text-[11px] text-gray-400 mb-1 sm:mb-1.5">
+                  <span class="text-purple-400 font-medium truncate max-w-[70%]">${safeAuthor || 'MS Digital'}</span>
+                  <span class="flex items-center gap-0.5 sm:gap-1 text-amber-400 font-semibold flex-shrink-0"><i data-lucide="star" class="w-3 h-3 fill-amber-400"></i> ${b.rating}</span>
+                </div>
+                <h4 class="font-semibold text-white ${isSingle ? 'text-base' : 'text-xs sm:text-sm line-clamp-2 min-h-[2rem] sm:min-h-[2.5rem]'} leading-tight sm:leading-snug group-hover:text-amber-300 transition-colors">${safeTitle}</h4>
+                <p class="text-[11px] text-gray-400 mt-1.5 line-clamp-2 leading-relaxed">${safeDesc}</p>
+              </div>
+
+              <div class="mt-2.5 sm:mt-4 pt-2 sm:pt-3 border-t border-brand-border/60">
+                <div class="flex items-baseline gap-1 sm:gap-1.5">
+                  <span class="text-[9px] sm:text-[10px] text-gray-400 uppercase tracking-wider font-semibold">Amazon KDP</span>
+                  <div class="${isSingle ? 'text-2xl' : 'text-base sm:text-xl'} font-black text-emerald-400 tracking-tight">${safePrice}</div>
+                </div>
+                <div class="grid grid-cols-5 gap-1.5 sm:gap-2 mt-2.5 sm:mt-3.5">
+                  <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="col-span-4 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold ${isSingle ? 'text-sm py-3 px-4' : 'text-[11px] sm:text-xs py-2 sm:py-2.5 px-1 sm:px-3'} rounded-lg sm:rounded-xl flex items-center justify-center gap-1 shadow-md transition active:scale-95">
+                    <span>Ver na Amazon</span>
+                    <i data-lucide="external-link" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i>
+                  </a>
+                  <button type="button" onclick="copyBookLink('${safeUrl}', '${safeTitle}')" title="Copiar Link" class="col-span-1 bg-brand-dark hover:bg-brand-hover border border-brand-border text-gray-300 hover:text-white rounded-lg sm:rounded-xl flex items-center justify-center transition cursor-pointer">
+                    <i data-lucide="share-2" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      if (items.length > visiveis.length) {
+        loadMoreBox.classList.remove("hidden");
+        pageCounterText.innerText = `Mostrando ${visiveis.length} de ${items.length} livros disponíveis`;
+      } else {
+        loadMoreBox.classList.add("hidden");
+      }
+
+      lucide.createIcons();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderBookCategories();
+      updateBookViewModeButtons();
+      applyBookFilters();
+
+      const btnTop = document.getElementById("btnBackToTop");
+      if (btnTop) {
+        window.addEventListener("scroll", () => {
+          if (window.scrollY > 350) {
+            btnTop.classList.remove("opacity-0", "pointer-events-none", "translate-y-4");
+          } else {
+            btnTop.classList.add("opacity-0", "pointer-events-none", "translate-y-4");
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
