@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://partshoploja.github.io/sitemap.xml

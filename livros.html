@@ -3,9 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PartShop Livros | E-books Selecionados Amazon Kindle</title>
-  <meta name="title" content="PartShop Livros | E-books Selecionados Amazon Kindle" />
-  <meta name="description" content="Curadoria completa com 45 e-books publicados na Amazon Kindle sobre saúde, relacionamentos, psicologia, finanças, fé e desenvolvimento pessoal." />
+  <title>PartShop Livros | 45 E-books Selecionados na Amazon Kindle</title>
+  <meta name="title" content="PartShop Livros | 45 E-books Selecionados na Amazon Kindle" />
+  <meta name="description" content="Catálogo completo com 45 e-books publicados na Amazon Kindle sobre saúde e bem-estar, jejum intermitente, psicologia, PNL, relacionamentos, finanças, fé e desenvolvimento pessoal." />
+  <meta name="keywords" content="livros kindle, ebooks amazon, livros digitais, saude e bem estar, jejum intermitente, protocolo anti-inflamatorio, psicologia, pnl, relacionamentos, reconquista, desapego, financas pessoais, devocional, fe, partshop livros" />
+  <meta name="author" content="PartShop Oficial (@partshop_ms_oficial)" />
+  <meta name="publisher" content="PartShop Oficial" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="language" content="Portuguese" />
+  <link rel="canonical" href="https://partshoploja.github.io/livros.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://partshoploja.github.io/livros.html" />
+  <meta name="theme-color" content="#0d0e12" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://partshoploja.github.io/livros.html" />
+  <meta property="og:site_name" content="PartShop Oficial" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="PartShop Livros | 45 E-books Selecionados Amazon Kindle" />
+  <meta property="og:description" content="Explore 45 e-books de saúde, psicologia, relacionamentos, finanças e fé disponíveis na Amazon Kindle." />
+  <meta property="og:image" content="https://partshoploja.github.io/images/partshop_logo.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PartShop Livros | 45 E-books Selecionados Amazon Kindle" />
+  <meta name="twitter:description" content="Biblioteca digital com 45 e-books na Amazon Kindle para leitura imediata." />
+  <meta name="twitter:image" content="https://partshoploja.github.io/images/partshop_logo.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "PartShop Livros | Biblioteca Amazon Kindle",
+    "url": "https://partshoploja.github.io/livros.html",
+    "description": "Catálogo com 45 e-books publicados na Amazon Kindle.",
+    "inLanguage": "pt-BR",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "PartShop Oficial",
+      "url": "https://partshoploja.github.io/"
+    }
+  }
+  </script>
   <link rel="icon" type="image/png" href="images/partshop_logo.png" />
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -111,22 +149,33 @@
           <span class="sm:hidden">45 Livros</span>
         </a>
 
-        <!-- Botão Menu Hambúrguer (Mobile) -->
+        <!-- Botão Menu Hambúrguer (Mobile e Desktop) -->
         <button 
           id="btnMobileMenu" 
           type="button" 
           onclick="toggleMobileMenu()" 
           aria-label="Abrir menu de navegação" 
-          class="sm:hidden p-2 rounded-xl bg-brand-card hover:bg-brand-hover border border-brand-border text-gray-300 hover:text-white transition cursor-pointer"
+          class="p-2 sm:p-2.5 rounded-xl bg-brand-card hover:bg-brand-hover border border-brand-border text-gray-300 hover:text-white transition cursor-pointer"
         >
           <i data-lucide="menu" id="menuHamburgerIcon" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
 
-    <!-- PAINEL DESDOBRÁVEL DO MENU HAMBÚRGUER (MOBILE) -->
-    <div id="mobileMenuPanel" class="hidden sm:hidden border-t border-brand-border/60 bg-brand-card/95 backdrop-blur-xl px-4 py-3.5 space-y-2.5 transition-all">
-      <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+    <!-- PAINEL DESDOBRÁVEL DO MENU HAMBÚRGUER (MOBILE E DESKTOP) -->
+    <div id="mobileMenuPanel" class="hidden border-t border-brand-border/60 bg-brand-card/95 backdrop-blur-xl px-4 py-3.5 transition-all">
+      <div class="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs font-semibold">
+        <a 
+          href="https://collshp.com/partshop_365" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          onclick="toggleMobileMenu()" 
+          class="flex items-center gap-2 p-2.5 rounded-xl bg-brand-dark/80 hover:bg-orange-900/30 border border-orange-500/30 text-orange-300"
+        >
+          <i data-lucide="store" class="w-4 h-4 text-orange-400"></i>
+          <span>Minha Vitrine</span>
+        </a>
+
         <a 
           href="index.html" 
           onclick="toggleMobileMenu()" 
@@ -372,7 +421,13 @@
 
     <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-brand-border/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-gray-500">
       <p>© 2026 PartShop • Livraria Digital &amp; Achados Selecionados</p>
-      <a href="index.html" class="text-purple-400 hover:text-purple-300 font-semibold">Voltar para Ofertas Shopee</a>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="https://collshp.com/partshop_365" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-orange-400 hover:text-orange-300 font-semibold transition">
+          <i data-lucide="store" class="w-3.5 h-3.5"></i>
+          <span>Minha Vitrine Shopee</span>
+        </a>
+        <a href="index.html" class="text-purple-400 hover:text-purple-300 font-semibold">Voltar para Ofertas Shopee</a>
+      </div>
     </div>
   </footer>
 

@@ -17,12 +17,17 @@
   <!-- =====================================================================
        META TAGS PRINCIPAIS & SEO
        ===================================================================== -->
-  <meta name="title" content="PartShop | Achados Selecionados & Cupons Exclusivos Shopee">
-  <meta name="description" content="Curadoria independente dos melhores achados da Shopee com frete grátis, cupons relâmpago e produtos testados para casa, decoração e bem-estar.">
-  <meta name="keywords" content="achados shopee, cupons shopee, ofertas para casa, decoracao, organizacao, promocoes shopee, frete gratis shopee, partshop">
-  <meta name="author" content="PartShop Oficial">
-  <meta name="robots" content="index, follow">
+  <meta name="title" content="PartShop | Achados Selecionados, Cupons Shopee & Livraria Digital">
+  <meta name="description" content="Curadoria independente dos melhores achados da Shopee com frete grátis, cupons relâmpago, utilidades para casa, decoração, ferramentas e catálogo de 45 e-books Amazon Kindle.">
+  <meta name="keywords" content="achados shopee, cupons shopee, ofertas para casa, decoracao, organizacao, promocoes shopee, frete gratis shopee, partshop, achadinhos shopee, ofertas relampago, ferramentas, cozinha, moda e bem estar, livros kindle, ebooks amazon, desenvolvimento pessoal, saude e bem estar">
+  <meta name="author" content="PartShop Oficial (@partshop_ms_oficial)">
+  <meta name="publisher" content="PartShop Oficial">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="language" content="Portuguese">
+  <meta name="revisit-after" content="1 days">
   <link rel="canonical" href="https://partshoploja.github.io/">
+  <link rel="alternate" hreflang="pt-BR" href="https://partshoploja.github.io/">
 
   <!-- Cores de interface móvel (Navegador e status bar no celular) -->
   <meta name="theme-color" content="#0d0e12">
@@ -55,6 +60,52 @@
   <meta name="twitter:description" content="Curadoria de utilidades, casa e moda com descontos imperdíveis e cupons de frete grátis.">
   <meta name="twitter:image" content="https://partshoploja.github.io/images/partshop_logo.png">
   <meta name="twitter:image:alt" content="PartShop Loja">
+
+  <!-- =====================================================================
+       DADOS ESTRUTURADOS (JSON-LD SCHEMA.ORG PARA GOOGLE)
+       ===================================================================== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://partshoploja.github.io/#organization",
+        "name": "PartShop Oficial",
+        "url": "https://partshoploja.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://partshoploja.github.io/images/partshop_logo.png"
+        },
+        "sameAs": [
+          "https://instagram.com/partshop_ms_oficial"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://partshoploja.github.io/#website",
+        "url": "https://partshoploja.github.io/",
+        "name": "PartShop | Achados Selecionados & Cupons Shopee",
+        "inLanguage": "pt-BR",
+        "publisher": { "@id": "https://partshoploja.github.io/#organization" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://partshoploja.github.io/?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://partshoploja.github.io/#webpage",
+        "url": "https://partshoploja.github.io/",
+        "name": "PartShop | Achados Selecionados & Cupons Exclusivos Shopee",
+        "description": "Curadoria dos melhores achados da Shopee com cupons e livraria digital Amazon Kindle.",
+        "isPartOf": { "@id": "https://partshoploja.github.io/#website" },
+        "inLanguage": "pt-BR"
+      }
+    ]
+  }
+  </script>
   
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -159,22 +210,43 @@
           <span class="sm:hidden">Cupons VIP</span>
         </a>
 
-        <!-- Botão Menu Hambúrguer (Mobile) -->
+        <!-- Botão Menu Hambúrguer (Mobile e Desktop) -->
         <button 
           id="btnMobileMenu" 
           type="button" 
           onclick="toggleMobileMenu()" 
           aria-label="Abrir menu de navegação" 
-          class="sm:hidden p-2 rounded-xl bg-brand-card hover:bg-brand-hover border border-brand-border text-gray-300 hover:text-white transition cursor-pointer"
+          class="p-2 sm:p-2.5 rounded-xl bg-brand-card hover:bg-brand-hover border border-brand-border text-gray-300 hover:text-white transition cursor-pointer"
         >
           <i data-lucide="menu" id="menuHamburgerIcon" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
 
-    <!-- PAINEL DESDOBRÁVEL DO MENU HAMBÚRGUER (MOBILE) -->
-    <div id="mobileMenuPanel" class="hidden sm:hidden border-t border-brand-border/60 bg-brand-card/95 backdrop-blur-xl px-4 py-3.5 space-y-2.5 transition-all">
-      <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+    <!-- PAINEL DESDOBRÁVEL DO MENU HAMBÚRGUER (MOBILE E DESKTOP) -->
+    <div id="mobileMenuPanel" class="hidden border-t border-brand-border/60 bg-brand-card/95 backdrop-blur-xl px-4 py-3.5 transition-all">
+      <div class="max-w-7xl mx-auto space-y-2.5">
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 text-xs font-semibold">
+        <a 
+          href="https://collshp.com/partshop_365" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          onclick="toggleMobileMenu()" 
+          class="flex items-center gap-2 p-2.5 rounded-xl bg-brand-dark/80 hover:bg-orange-900/30 border border-orange-500/30 text-orange-300"
+        >
+          <i data-lucide="store" class="w-4 h-4 text-orange-400"></i>
+          <span>Minha Vitrine</span>
+        </a>
+
+        <a 
+          href="livros.html" 
+          onclick="toggleMobileMenu()" 
+          class="flex items-center gap-2 p-2.5 rounded-xl bg-brand-dark/80 hover:bg-amber-900/30 border border-amber-500/30 text-amber-300"
+        >
+          <i data-lucide="book-open" class="w-4 h-4 text-amber-400"></i>
+          <span>Livros Amazon</span>
+        </a>
+
         <a 
           href="https://s.shopee.com.br/8fTlAeTyOD" 
           target="_blank" 
@@ -227,6 +299,7 @@
           <i data-lucide="instagram" class="w-3.5 h-3.5 text-pink-400"></i>
           <span>@partshop_ms_oficial</span>
         </a>
+      </div>
       </div>
     </div>
   </header>
@@ -547,7 +620,17 @@
     <!-- Linha de Copyright -->
     <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-brand-border/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-gray-500">
       <p>© 2026 PartShop • Curadoria dos Melhores Achados Shopee</p>
-      <p class="text-gray-600 text-[10px]">Preços e cupons sujeitos a alteração no app da Shopee.</p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="https://collshp.com/partshop_365" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-orange-400 hover:text-orange-300 font-semibold transition">
+          <i data-lucide="store" class="w-3.5 h-3.5"></i>
+          <span>Minha Vitrine Shopee</span>
+        </a>
+        <a href="livros.html" class="inline-flex items-center gap-1.5 text-amber-400 hover:text-amber-300 font-semibold transition">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+          <span>Livros Amazon</span>
+        </a>
+        <span class="text-gray-600 text-[10px]">Preços e cupons sujeitos a alteração no app da Shopee.</span>
+      </div>
     </div>
   </footer>
 
