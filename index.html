@@ -175,12 +175,12 @@
         </div>
       </a>
 
-      <div class="flex items-center gap-2 sm:gap-3">
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <!-- Botão Livraria Amazon -->
         <a 
           href="livros.html" 
           aria-label="Abrir catálogo de livros na Amazon" 
-          class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 hover:text-amber-200 text-xs sm:text-sm font-semibold transition-all duration-200"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 hover:text-amber-200 text-xs sm:text-sm font-semibold transition-all duration-200"
         >
           <i data-lucide="book-open" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
           <span>Livros</span>
@@ -192,22 +192,21 @@
           onclick="sharePage()" 
           aria-label="Compartilhar página PartShop" 
           title="Compartilhar página" 
-          class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-brand-card hover:bg-brand-hover border border-brand-border text-gray-200 hover:text-white text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer"
+          class="inline-flex items-center gap-1.5 sm:gap-2 p-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-brand-card hover:bg-brand-hover border border-brand-border text-gray-200 hover:text-white text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer"
         >
-          <i data-lucide="share-2" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-purple-400"></i>
+          <i data-lucide="share-2" class="w-4 h-4 text-purple-400"></i>
           <span class="hidden sm:inline">Compartilhar</span>
         </button>
 
-        <!-- Botão Cupons VIP com Link Direto Shopee -->
+        <!-- Botão Cupons VIP com Link Direto Shopee (Desktop) -->
         <a 
           href="https://s.shopee.com.br/8fTlAeTyOD" 
           target="_blank" 
           rel="noopener noreferrer" 
-          class="inline-flex items-center gap-1.5 sm:gap-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl shadow-lg shadow-purple-950/40 transition-all duration-200"
+          class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg shadow-purple-950/40 transition-all duration-200"
         >
-          <i data-lucide="gift" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
-          <span class="hidden sm:inline">Resgatar Cupons VIP</span>
-          <span class="sm:hidden">Cupons VIP</span>
+          <i data-lucide="gift" class="w-4 h-4"></i>
+          <span>Resgatar Cupons VIP</span>
         </a>
 
         <!-- Botão Menu Hambúrguer (Mobile e Desktop) -->
@@ -409,7 +408,7 @@
       </div>
     </div>
 
-    <nav aria-label="Categorias de produtos" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto custom-scrollbar py-2.5 sm:py-3 mt-1 sm:mt-2 -mx-3 px-3 sm:mx-0 sm:px-0" id="categoryChips">
+    <nav aria-label="Categorias de produtos" class="flex items-center sm:flex-wrap gap-1.5 sm:gap-2 overflow-x-auto sm:overflow-visible custom-scrollbar py-2.5 sm:py-3 mt-1 sm:mt-2" id="categoryChips">
     </nav>
   </section>
 

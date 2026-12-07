@@ -32,10 +32,12 @@ html, body {
 
 /* Oculta scrollbar visual em mobile nas categorias para parecer app nativo */
 @media (max-width: 640px) {
-  #categoryChips::-webkit-scrollbar {
+  #categoryChips::-webkit-scrollbar,
+  #bookCategoryChips::-webkit-scrollbar {
     display: none;
   }
-  #categoryChips {
+  #categoryChips,
+  #bookCategoryChips {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }

@@ -114,12 +114,12 @@
         </div>
       </a>
 
-      <div class="flex items-center gap-2 sm:gap-3">
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <!-- Botão Voltar para Loja Shopee -->
         <a 
           href="index.html" 
           aria-label="Ir para Ofertas Shopee" 
-          class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-brand-card hover:bg-brand-hover border border-brand-border text-gray-200 hover:text-white text-xs sm:text-sm font-semibold transition-all duration-200"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-brand-card hover:bg-brand-hover border border-brand-border text-gray-200 hover:text-white text-xs sm:text-sm font-semibold transition-all duration-200"
         >
           <i data-lucide="shopping-bag" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-purple-400"></i>
           <span class="hidden sm:inline">Ofertas Shopee</span>
@@ -132,21 +132,20 @@
           onclick="shareBooksPage()" 
           aria-label="Compartilhar página PartShop Livros" 
           title="Compartilhar página" 
-          class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-brand-card hover:bg-brand-hover border border-brand-border text-gray-200 hover:text-white text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer"
+          class="inline-flex items-center gap-1.5 sm:gap-2 p-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-brand-card hover:bg-brand-hover border border-brand-border text-gray-200 hover:text-white text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer"
         >
-          <i data-lucide="share-2" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-purple-400"></i>
+          <i data-lucide="share-2" class="w-4 h-4 text-purple-400"></i>
           <span class="hidden sm:inline">Compartilhar</span>
         </button>
 
-        <!-- Botão Destaque Amazon -->
+        <!-- Botão Destaque Amazon (Desktop) -->
         <a 
           href="#booksGrid" 
           onclick="setBookCategory('Todos')" 
-          class="inline-flex items-center gap-1.5 sm:gap-2 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 text-xs sm:text-sm font-bold px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl shadow-lg shadow-amber-950/40 transition-all duration-200"
+          class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 text-sm font-bold px-4 py-2.5 rounded-xl shadow-lg shadow-amber-950/40 transition-all duration-200"
         >
-          <i data-lucide="book-open" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
-          <span class="hidden sm:inline">Explorar 45 Livros</span>
-          <span class="sm:hidden">45 Livros</span>
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>Explorar 45 Livros</span>
         </a>
 
         <!-- Botão Menu Hambúrguer (Mobile e Desktop) -->
@@ -315,7 +314,7 @@
       </div>
     </div>
 
-    <nav aria-label="Categorias de livros" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto custom-scrollbar py-2.5 sm:py-3 mt-1 sm:mt-2 -mx-3 px-3 sm:mx-0 sm:px-0" id="bookCategoryChips">
+    <nav aria-label="Categorias de livros" class="flex items-center sm:flex-wrap gap-1.5 sm:gap-2 overflow-x-auto sm:overflow-visible custom-scrollbar py-2.5 sm:py-3 mt-1 sm:mt-2" id="bookCategoryChips">
     </nav>
   </section>
 
